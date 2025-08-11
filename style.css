@@ -1,0 +1,85 @@
+/* Minimal, clean, slightly "ops room" vibe */
+*{box-sizing:border-box}
+:root{
+  --bg:#0b0d10;
+  --panel:#12161b;
+  --text:#e6edf3;
+  --muted:#9aa7b2;
+  --accent:#c8ff66;
+  --btn:#1f2730;
+  --btn-border:#2b3541;
+  --ghost:#2a333d;
+  --ok:#a4ff7a;
+  --idle:#ffec99;
+}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Inter,Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 10% 10%, #0f141a 0%, var(--bg) 60%);
+  color:var(--text);
+}
+.wrap{
+  max-width:880px;
+  margin:0 auto;
+  padding:24px;
+}
+.header h1{
+  margin:0 0 6px 0;
+  font-weight:800;
+  letter-spacing:0.5px;
+}
+.accent{color:var(--accent)}
+.sub{margin:0;color:var(--muted)}
+.status{padding:2px 8px;border-radius:999px}
+.status.idle{background:rgba(255,236,153,0.1);border:1px solid rgba(255,236,153,0.25);color:var(--idle)}
+.status.playing{background:rgba(164,255,122,0.08);border:1px solid rgba(164,255,122,0.2);color:var(--ok)}
+.panel{
+  margin-top:18px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+  border:1px solid #1b232c;
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.hint{color:var(--muted)}
+.controls{
+  display:flex;gap:12px;align-items:center;margin:16px 0 8px;
+}
+.btn{
+  appearance:none;
+  background:var(--btn);
+  color:var(--text);
+  border:1px solid var(--btn-border);
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:700;
+  letter-spacing:0.4px;
+  cursor:pointer;
+  transition:transform .04s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow:0 6px 16px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{
+  background:var(--ghost);
+}
+.meter{
+  display:flex;gap:6px;height:42px;margin:12px 0 4px
+}
+.meter span{
+  flex:1;background:#141a21;border:1px solid #1f2730;border-radius:6px;
+  transform-origin:bottom;animation:levels 1.2s ease-in-out infinite;
+}
+.meter span:nth-child(2){animation-delay:.1s}
+.meter span:nth-child(3){animation-delay:.2s}
+.meter span:nth-child(4){animation-delay:.3s}
+.meter span:nth-child(5){animation-delay:.4s}
+@keyframes levels{
+  0%,100%{transform:scaleY(0.15)}
+  50%{transform:scaleY(0.95)}
+}
+.details{
+  margin-top:8px;color:var(--muted)
+}
+.footer{margin-top:22px;color:var(--muted);font-size:14px}

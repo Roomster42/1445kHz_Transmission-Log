@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operazione Alba – Trasmissione 1445 kHz</title>
+  <meta name="description" content="Trasmissione Morse della missione: riproduci l'audio e decifra il messaggio.">
+  <link rel="preload" href="morse.wav" as="audio">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <h1>Operazione <span class="accent">Alba</span></h1>
+      <p class="sub">Canale: <strong>1445 kHz</strong> — Stato: <span id="status" class="status idle">In attesa</span></p>
+    </header>
+
+    <section class="panel">
+      <p class="hint">
+        Premere <strong>PLAY</strong> per avviare la trasmissione Morse.
+      </p>
+
+      <div class="controls">
+        <button id="playBtn" class="btn" aria-label="Riproduci trasmissione">
+          ▶︎ Play
+        </button>
+        <button id="stopBtn" class="btn ghost" aria-label="Ferma trasmissione">
+          ■ Stop
+        </button>
+      </div>
+
+      <div class="meter" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <audio id="morse" preload="auto">
+        <source src="morse.wav" type="audio/wav">
+        Il tuo browser non supporta l'elemento audio.
+      </audio>
+
+      <details class="details">
+        <summary>Note tecniche</summary>
+        <ul>
+          <li>La riproduzione parte solo dopo un'interazione dell'utente (policy browser).</li>
+          <li>Se l'audio non parte, prova a verificare il volume o ricaricare la pagina.</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <p>© Operazione Alba — Trasmissione dimostrativa per enigmi.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
